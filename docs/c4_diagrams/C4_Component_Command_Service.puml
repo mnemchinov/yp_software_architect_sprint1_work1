@@ -1,0 +1,14 @@
+@startuml C4_Component_Command_Service
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container_Boundary(commandService, "Command Service") {
+    Component(commandHandler, "Command Handler", "Go (Gin)", "Прием команд от API Gateway")
+    Component(validator, "Validator", "Go", "Проверка прав доступа и данных")
+    Component(router, "Command Router", "Go (Kafka)", "Асинхронная отправка команд")
+}
+
+Rel(commandHandler, validator, "Валидация")
+Rel(validator, router, "Маршрутизация команд")
+Rel(router, _boundary, "Отправка к сервисам устройств (Thermostat, Lighting)", "Events")
+
+@enduml

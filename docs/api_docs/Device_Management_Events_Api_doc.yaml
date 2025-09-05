@@ -1,0 +1,23 @@
+asyncapi: 2.0.0
+info:
+  title: Device Management Events
+  version: 1.0.0
+channels:
+  /devices/status:
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            deviceID:
+              type: integer
+            status:
+              type: string
+  /devices/error:
+    subscribe:
+      message:
+        payload:
+          type: object
+          properties:
+            error:
+              type: string

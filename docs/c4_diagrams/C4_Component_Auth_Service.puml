@@ -1,0 +1,14 @@
+@startuml C4_Component_Auth_Service
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container_Boundary(authService, "Auth Service") {
+    Component(authHandler, "Auth Handler", "Go (Gin)", "Регистрация, логин, выдача JWT")
+    Component(roleManager, "Role Manager", "Go", "Управление ролями и правами")
+    Component(sessionStore, "Session Store", "Redis/PostgreSQL", "Хранение сессий")
+}
+
+Rel(authHandler, roleManager, "Проверка ролей")
+Rel(roleManager, sessionStore, "Сохранение/получение сессий")
+Rel(authHandler, _boundary, "Выдача токенов к API Gateway", "JWT")
+
+@enduml

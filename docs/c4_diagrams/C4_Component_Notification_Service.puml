@@ -1,0 +1,14 @@
+@startuml C4_Component_Notification_Service
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container_Boundary(notificationService, "Notification Service") {
+    Component(notificationHandler, "Notification Handler", "Go (Event Subscriber)", "Обработка уведомлений")
+    Component(templateEngine, "Template Engine", "Go", "Шаблоны сообщений")
+    Component(deliveryAdapter, "Delivery Adapter", "Go", "Интеграция с Firebase, Twilio")
+}
+
+Rel(notificationHandler, templateEngine, "Генерация сообщений")
+Rel(templateEngine, deliveryAdapter, "Отправка")
+Rel(notificationHandler, _boundary, "Получение событий от Automation", "Events")
+
+@enduml

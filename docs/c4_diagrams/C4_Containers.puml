@@ -1,0 +1,66 @@
+@startuml C4_Containers
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Person(user, "Пользователь", "Клиент, управляющий устройствами через веб или мобильное приложение")
+Person(admin, "Администратор", "Команда поддержки и администрация системы")
+
+System_Boundary(smartHomeSystem, "Экосистема умного дома") {
+
+    Container(apiGateway, "API Gateway", "Go/Node.js", "Единая точка входа, маршрутизация, аутентификация, throttling")
+    Container(authService, "Auth Service", "Go", "Управление аутентификацией, авторизацией, JWT")
+    Container(deviceManagement, "Device Management", "Go", "Регистрация и управление подключенными устройствами, поддержка протоколов MQTT, Zigbee")
+    Container(commandService, "Command Service", "Go", "Валидация и маршрутизация команд, асинхронная доставка устройств")
+    Container(thermostatService, "Thermostat Service", "Go", "Управление отоплением, режимы и расписания")
+    Container(lightingService, "Lighting Service", "Go", "Управление световыми устройствами")
+    Container(gateService, "Gate Service", "Go", "Управление автоматическими воротами и замками")
+    Container(surveillanceService, "Surveillance Service", "Go", "Видеонаблюдение и анализ событий безопасности")
+    Container(automationService, "Automation Service", "Go", "Обработка пользовательских сценариев, правила автоматизации")
+    Container(telemetryService, "Telemetry Service", "Postgres + Go", "Сбор, хранение и обработка телеметрии с устройств")
+    Container(notificationService, "Notification Service", "Go", "Управление уведомлениями: push, email, SMS")
+    Container(billingService, "Billing Service", "Go", "Управление подписками и оплатой")
+
+}
+
+System_Ext(device, "Устройства (датчики, реле)", "Физические IoT устройства с поддержкой MQTT, Zigbee, HTTP")
+System_Ext(paymentProvider, "Система оплаты", "Внешний платежный сервис (банк, Stripe)")
+System_Ext(notificationProvider, "Провайдер уведомлений", "Firebase, Twilio и т.п.")
+System_Ext(userDevice, "Устройство пользователя", "Веб-браузер и мобильное приложение")
+
+' Взаимодействия пользователей с системой
+Rel(userDevice, apiGateway, "Отправляет запросы управления и получает данные", "HTTPS/REST, WebSocket")
+Rel(user, userDevice, "Взаимодействует с приложением")
+
+' API Gateway взаимодействует с внутренними сервисами
+Rel(apiGateway, authService, "Проверка аутентификации и авторизации")
+Rel(apiGateway, commandService, "Маршрутизация команд от пользователей")
+Rel(apiGateway, telemetryService, "Получение телеметрических данных")
+Rel(apiGateway, billingService, "Проверка подписок и тарификация")
+
+' Между сервисами внутри системы
+Rel(authService, billingService, "Управление доступом к платным функциям")
+Rel(commandService, deviceManagement, "Доставка команд устройствам")
+Rel(commandService, thermostatService, "Управление отоплением")
+Rel(commandService, lightingService, "Управление освещением")
+Rel(commandService, gateService, "Управление воротами")
+Rel(commandService, surveillanceService, "Управление камерами")
+Rel(commandService, automationService, "Выполнение сценариев")
+Rel(thermostatService, telemetryService, "Отправка телеметрии температуры")
+Rel(lightingService, telemetryService, "Отправка статуса и данных освещения")
+Rel(gateService, telemetryService, "Отправка статуса ворот")
+Rel(surveillanceService, telemetryService, "Отправка событий безопасности")
+Rel(deviceManagement, telemetryService, "Сбор данных от устройств")
+Rel(automationService, commandService, "Отправка команд для выполнения сценариев")
+Rel(automationService, notificationService, "Отправка уведомлений")
+Rel(deviceManagement, notificationService, "Уведомления об ошибках устройств")
+Rel(telemetryService, billingService, "Данные для тарификации использования")
+
+' Взаимодействия с внешними системами
+Rel(deviceManagement, device, "Коммуникация с устройствами по MQTT, Zigbee, HTTP")
+Rel(billingService, paymentProvider, "Обработка платежей")
+Rel(notificationService, notificationProvider, "Отправка уведомлений")
+
+' Взаимодействия с администраторами
+Rel(admin, apiGateway, "Мониторинг и управление системой", "HTTPS/REST")
+
+@enduml

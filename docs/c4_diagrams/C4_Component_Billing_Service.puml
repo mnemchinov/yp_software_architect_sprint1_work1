@@ -1,0 +1,13 @@
+@startuml C4_Component_Billing_Service
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container_Boundary(billingService, "Billing Service") {
+    Component(billingHandler, "Billing Handler", "Go (API)", "Обработка платежей")
+    Component(subscriptionManager, "Subscription Manager", "Go", "Управление тарифами")
+    Component(reportEngine, "Report Engine", "PostgreSQL", "Генерация отчетов")
+}
+
+Rel(billingHandler, subscriptionManager, "Проверка подписок")
+Rel(subscriptionManager, reportEngine, "Генерация отчетов")
+Rel(billingHandler, _boundary, "Интеграция с оплатой", "API")
+@enduml

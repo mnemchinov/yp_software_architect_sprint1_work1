@@ -1,0 +1,14 @@
+@startuml C4_Component_Lighting_Service
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container_Boundary(lightingService, "Lighting Service") {
+    Component(lightingHandler, "Lighting Handler", "Go (Event Subscriber)", "Обработка команд света")
+    Component(sceneLogic, "Scene Logic", "Go", "Управление сценами и яркостью")
+    Component(telemetryPublisher, "Telemetry Publisher", "Go (Kafka)", "Отправка данных статуса")
+}
+
+Rel(lightingHandler, sceneLogic, "Применение сцен")
+Rel(sceneLogic, telemetryPublisher, "Публикация телеметрии")
+Rel(lightingHandler, _boundary, "Получение команд от Command Service", "Events")
+
+@enduml

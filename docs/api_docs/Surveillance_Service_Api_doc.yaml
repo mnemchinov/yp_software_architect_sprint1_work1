@@ -1,0 +1,21 @@
+asyncapi: 2.0.0
+info:
+  title: Surveillance Service Events
+  version: 1.0.0
+channels:
+  /surveillance/command:
+    subscribe:
+      message:
+        payload:
+          type: object
+          properties:
+            action:
+              type: string
+  /surveillance/events:
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            detection:
+              type: string

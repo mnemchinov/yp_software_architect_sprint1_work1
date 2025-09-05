@@ -1,0 +1,27 @@
+@startuml Code_Diagram_Thermostat_Service
+class ThermostatController {
+  - handler: *ThermostatHandler
+  - logic: *ControlLogic
+  + SetTemperature(temp float32)
+}
+
+class ThermostatHandler {
+  - consumer: *kafka.Consumer
+  + HandleCommand(cmd *Command)
+}
+
+class ControlLogic {
+  + ApplySchedule(schedule *Schedule)
+  + PublishTelemetry(data map[string]interface{})
+}
+
+class Schedule {
+  + StartTime: time.Time
+  + EndTime: time.Time
+}
+
+ThermostatController --> ThermostatHandler : manages
+ThermostatController --> ControlLogic : uses
+ThermostatHandler --> ControlLogic : triggers
+ControlLogic --> Schedule : applies
+@enduml

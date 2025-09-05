@@ -1,0 +1,16 @@
+@startuml C4_Component_Automation_Service
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container_Boundary(automationService, "Automation Service") {
+    Component(automationHandler, "Automation Handler", "Go (Event Subscriber)", "Обработка сценариев")
+    Component(ruleEngine, "Rule Engine", "Go", "Если-то логика")
+    Component(commandSender, "Command Sender", "Go (Kafka)", "Отправка команд")
+    Component(notificationPublisher, "Notification Publisher", "Go (Kafka)", "Отправка уведомлений")
+}
+
+Rel(automationHandler, ruleEngine, "Выполнение правил")
+Rel(ruleEngine, commandSender, "Отправка команд")
+Rel(ruleEngine, notificationPublisher, "Публикация уведомлений")
+Rel(automationHandler, _boundary, "Получение данных от Telemetry", "Events")
+
+@enduml

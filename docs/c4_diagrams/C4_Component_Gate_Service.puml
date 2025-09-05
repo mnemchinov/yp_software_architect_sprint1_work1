@@ -1,0 +1,14 @@
+@startuml C4_Component_Gate_Service
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container_Boundary(gateService, "Gate Service") {
+    Component(gateHandler, "Gate Handler", "Go (Event Subscriber)", "Обработка команд ворот")
+    Component(accessLogic, "Access Logic", "Go", "Управление доступом")
+    Component(telemetryPublisher, "Telemetry Publisher", "Go (Kafka)", "Отправка статуса")
+}
+
+Rel(gateHandler, accessLogic, "Проверка доступа")
+Rel(accessLogic, telemetryPublisher, "Публикация телеметрии")
+Rel(gateHandler, _boundary, "Получение команд от Command Service", "Events")
+
+@enduml

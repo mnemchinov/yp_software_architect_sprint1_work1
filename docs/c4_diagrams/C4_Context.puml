@@ -1,0 +1,27 @@
+@startuml C4_Context
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+Person(user, "Пользователь", "Клиент экосистемы, управляющий домом через веб/мобильное приложение")
+System_Boundary(ecosystem, "Экосистема умного дома") {
+    System(smart_home, "Smart Home Ecosystem", "Облачная SaaS-платформа для управления отоплением, освещением, воротами и наблюдением")
+}
+
+Person(admin, "Администратор компании", "Команды QA, поддержки и продаж, управляющие системой и мониторящие")
+Person(partner, "Партнёр", "Поставщик устройств, подключаемых по стандартам протоколов")
+
+System_Ext(device, "Устройства (датчики, реле)", "Физические устройства в доме (термостаты, камеры, ворота)")
+System_Ext(payment, "Система оплаты", "Внешние сервисы (банки, Stripe) для обработки платежей")
+System_Ext(notification, "Сервисы уведомлений", "Внешние сервисы (Firebase, Twilio) для push/email/SMS")
+
+Rel(user, smart_home, "Управление устройствами, просмотр телеметрии")
+Rel(admin, smart_home, "Мониторинг, поддержка клиентов, продажи")
+Rel(partner, smart_home, "Предоставление устройств для интеграции")
+Rel(device, smart_home, "Подключение и передача данных (MQTT, Zigbee)")
+Rel(smart_home, payment, "Оплата подписок/модулей")
+Rel(smart_home, notification, "Отправка уведомлений")
+Rel(smart_home, user, "Отчётность, обратная связь")
+Rel(smart_home, admin, "Логи аудита, отчёты")
+Rel(smart_home, partner, "Предоставление модулей и протоколов")
+
+@enduml

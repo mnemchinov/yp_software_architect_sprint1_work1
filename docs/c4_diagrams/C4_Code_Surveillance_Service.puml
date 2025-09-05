@@ -1,0 +1,26 @@
+@startuml Code_Diagram_Surveillance_Service
+class SurveillanceController {
+  - handler: *SurveillanceHandler
+  - processor: *VideoProcessor
+  + StreamVideo(camID int)
+}
+
+class SurveillanceHandler {
+  - consumer: *kafka.Consumer
+  + HandleCommand(cmd *Command)
+}
+
+class VideoProcessor {
+  + AnalyzeMotion(frame []byte) *Event
+  + PublishEvent(event *Event)
+}
+
+class Event {
+  + Type: string
+  + Timestamp: time.Time
+}
+
+SurveillanceController --> SurveillanceHandler : manages
+SurveillanceController --> VideoProcessor : uses
+VideoProcessor --> Event : generates
+@enduml

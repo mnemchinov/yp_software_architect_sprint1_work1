@@ -1,0 +1,23 @@
+asyncapi: 2.0.0
+info:
+  title: Notification Service Events
+  version: 1.0.0
+channels:
+  /notification/send:
+    subscribe:
+      message:
+        payload:
+          type: object
+          properties:
+            userID:
+              type: integer
+            type:
+              type: string
+  /notification/delivered:
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            status:
+              type: string

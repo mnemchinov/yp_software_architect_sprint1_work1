@@ -1,0 +1,44 @@
+openapi: 3.0.2
+info:
+  title: API Gateway
+  version: 1.0.0
+servers:
+  - url: https://api.smart-home.com/gateway/v1
+paths:
+  /authenticate:
+    post:
+      summary: Validate JWT token
+      parameters:
+        - name: token
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Token valid
+        '401':
+          description: Invalid token
+  /route/{service}:
+    post:
+      summary: Route request to microservice
+      parameters:
+        - name: service
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: body
+          in: body
+          schema:
+            type: object
+      responses:
+        '200':
+          description: Routed response
+components:
+  schemas:
+    Response:
+      type: object
+      properties:
+        status:
+          type: string

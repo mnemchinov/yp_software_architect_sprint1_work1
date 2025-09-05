@@ -1,0 +1,50 @@
+openapi: 3.0.2
+info:
+  title: Billing Service
+  version: 1.0.0
+servers:
+  - url: https://api.smart-home.com/billing/v1
+paths:
+  /subscriptions:
+    post:
+      summary: Create subscription
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Subscription'
+      responses:
+        '201':
+          description: Subscription created
+    get:
+      summary: Get subscriptions
+      responses:
+        '200':
+          description: Subscription list
+  /payments:
+    post:
+      summary: Process payment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Payment'
+      responses:
+        '200':
+          description: Payment processed
+components:
+  schemas:
+    Subscription:
+      type: object
+      properties:
+        userID:
+          type: integer
+        plan:
+          type: string
+    Payment:
+      type: object
+      properties:
+        amount:
+          type: number
+        method:
+          type: string

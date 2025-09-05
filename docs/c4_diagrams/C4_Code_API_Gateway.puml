@@ -1,0 +1,38 @@
+@startuml Code_Diagram_API_Gateway
+class Server {
+  - port: int
+  - ginEngine: *gin.Engine
+  + Start()
+  + Shutdown()
+}
+
+interface HandlerInterface {
+  + HandleRequest(req *gin.Context)
+}
+
+class RequestHandler implements HandlerInterface {
+  - validator: *AuthValidator
+  + HandleRequest(req *gin.Context)
+}
+
+class AuthValidator {
+  - cache: *CacheLayer
+  + ValidateToken(token string) bool
+}
+
+class RouteDispatcher {
+  - routes: map[string]string
+  + Dispatch(path string, req *gin.Context)
+}
+
+class CacheLayer {
+  - redisClient: *redis.Client
+  + Get(key string) string
+  + Set(key string, value string)
+}
+
+RequestHandler --> AuthValidator : uses
+RequestHandler --> RouteDispatcher : uses
+AuthValidator --> CacheLayer : uses
+Server --> RequestHandler : contains
+@enduml

@@ -1,0 +1,32 @@
+openapi: 3.0.2
+info:
+  title: Device Management REST
+  version: 1.0.0
+servers:
+  - url: https://api.smart-home.com/device/v1
+paths:
+  /devices:
+    post:
+      summary: Register new device
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Device'
+      responses:
+        '201':
+          description: Device registered
+    get:
+      summary: List devices
+      responses:
+        '200':
+          description: Device list
+components:
+  schemas:
+    Device:
+      type: object
+      properties:
+        id:
+          type: integer
+        type:
+          type: string

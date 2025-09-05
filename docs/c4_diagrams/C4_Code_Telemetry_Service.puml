@@ -1,0 +1,28 @@
+@startuml Code_Diagram_Telemetry_Service
+class TelemetryCollector {
+  - handler: *TelemetryHandler
+  - storage: *StorageLayer
+  + CollectData(data map[string]interface{})
+}
+
+class TelemetryHandler {
+  - consumer: *kafka.Consumer
+  + HandleDataEvent(event *Event)
+}
+
+class StorageLayer {
+  - db: *sql.DB
+  + SaveMetrics(metric *Metric)
+  + QueryAnalytics(query string) *Result
+}
+
+class Metric {
+  + DeviceID: int
+  + Type: string
+  + Value: interface{}
+}
+
+TelemetryCollector --> TelemetryHandler : manages
+TelemetryCollector --> StorageLayer : uses
+StorageLayer --> Metric : stores
+@enduml

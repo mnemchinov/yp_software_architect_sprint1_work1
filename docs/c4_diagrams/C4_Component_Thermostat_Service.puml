@@ -1,0 +1,14 @@
+@startuml C4_Component_Thermostat_Service
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container_Boundary(thermostatService, "Thermostat Service") {
+    Component(thermostatHandler, "Thermostat Handler", "Go (Event Subscriber)", "Обработка команд отопления")
+    Component(controlLogic, "Control Logic", "Go", "Расписания, режимы")
+    Component(telemetryPublisher, "Telemetry Publisher", "Go (Kafka)", "Отправка данных температуры")
+}
+
+Rel(thermostatHandler, controlLogic, "Выполнение логики")
+Rel(controlLogic, telemetryPublisher, "Публикация телеметрии")
+Rel(thermostatHandler, _boundary, "Получение команд от Command Service", "Events")
+
+@enduml

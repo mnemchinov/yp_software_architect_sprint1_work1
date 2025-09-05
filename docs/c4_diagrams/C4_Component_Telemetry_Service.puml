@@ -1,0 +1,14 @@
+@startuml C4_Component_Telemetry_Service
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container_Boundary(telemetryService, "Telemetry Service") {
+    Component(telemetryHandler, "Telemetry Handler", "Go (Event Subscriber)", "Сбор данных")
+    Component(storageLayer, "Storage Layer", "PostgreSQL", "Хранение исторических данных")
+    Component(analyticsLogic, "Analytics Logic", "Go", "Агрегация и анализ")
+}
+
+Rel(telemetryHandler, storageLayer, "Сохранение")
+Rel(storageLayer, analyticsLogic, "Анализ")
+Rel(telemetryHandler, _boundary, "Получение данных от устройств", "Events")
+
+@enduml

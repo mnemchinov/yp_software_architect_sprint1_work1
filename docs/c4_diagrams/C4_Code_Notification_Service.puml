@@ -1,0 +1,26 @@
+@startuml Code_Diagram_Notification_Service
+class NotificationManager {
+  - handler: *NotificationHandler
+  - template: *TemplateEngine
+  + SendAlert(type string, userID int)
+}
+
+class NotificationHandler {
+  - consumer: *kafka.Consumer
+  + HandleEvent(event *Event)
+}
+
+class TemplateEngine {
+  + RenderMessage(template string, params map[string]interface{}) string
+  + Publish(to string)
+}
+
+class Template {
+  + ID: int
+  + Body: string
+}
+
+NotificationManager --> NotificationHandler : manages
+NotificationManager --> TemplateEngine : uses
+TemplateEngine --> Template : uses
+@enduml
