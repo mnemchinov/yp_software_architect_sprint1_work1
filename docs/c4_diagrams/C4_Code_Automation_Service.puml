@@ -1,0 +1,28 @@
+@startuml Code_Diagram_Automation_Service
+class AutomationEngine {
+  - handler: *AutomationHandler
+  - rules: *RuleEngine
+  + ExecuteRule(trigger string)
+}
+
+class AutomationHandler {
+  - consumer: *kafka.Consumer
+  + HandleEvent(event *Event)
+}
+
+class RuleEngine {
+  + EvaluateCondition(condition string) bool
+  + SendCommand(cmd *Command)
+  + SendNotification(notif *Notification)
+}
+
+class Rule {
+  + ID: int
+  + Condition: string
+  + Action: func()
+}
+
+AutomationEngine --> AutomationHandler : manages
+AutomationEngine --> RuleEngine : uses
+RuleEngine --> Rule : applies
+@enduml

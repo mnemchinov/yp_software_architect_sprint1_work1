@@ -1,0 +1,27 @@
+@startuml Code_Diagram_Command_Service
+class CommandProcessor {
+  - validator: *Validator
+  - router: *CommandRouter
+  + ProcessCommand(cmd *Command)
+}
+
+class Validator {
+  + ValidateAccess(userID int, cmd *Command) bool
+}
+
+class CommandRouter {
+  - producer: *kafka.Producer
+  + RouteCommand(target int, cmd *Command)
+}
+
+class Command {
+  + ID: int
+  + Type: string
+  + Payload: map[string]interface{}
+}
+
+CommandProcessor --> Validator : uses
+CommandProcessor --> CommandRouter : uses
+Validator --> Command : validates
+CommandRouter --> Command : routes
+@enduml

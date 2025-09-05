@@ -1,0 +1,21 @@
+asyncapi: 2.0.0
+info:
+  title: Lighting Service Events
+  version: 1.0.0
+channels:
+  /lighting/command:
+    subscribe:
+      message:
+        payload:
+          type: object
+          properties:
+            brightness:
+              type: integer
+  /lighting/telemetry:
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            status:
+              type: string

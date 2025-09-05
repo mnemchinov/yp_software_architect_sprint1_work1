@@ -1,0 +1,16 @@
+@startuml C4_Component_Device_Management
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container_Boundary(deviceManagement, "Device Management") {
+    Component(deviceHandler, "Device Handler", "Go (Gin)", "Регистрация/обновление устройств")
+    Component(protocolAdapter, "Protocol Adapter", "Go", "Абстракция MQTT, Zigbee, HTTP")
+    Component(monitor, "Device Monitor", "Go", "Следит за статусом устройств")
+    Component(eventPublisher, "Event Publisher", "Go (Kafka)", "Отправка событий о подключениях")
+}
+
+Rel(deviceHandler, protocolAdapter, "Взаимодействие с протоколами")
+Rel(protocolAdapter, monitor, "Мониторинг")
+Rel(monitor, eventPublisher, "Публикация событий")
+Rel(deviceHandler, _boundary, "Предоставление данных к Command Service", "API")
+
+@enduml

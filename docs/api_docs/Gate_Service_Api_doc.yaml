@@ -1,0 +1,21 @@
+asyncapi: 2.0.0
+info:
+  title: Gate Service Events
+  version: 1.0.0
+channels:
+  /gate/command:
+    subscribe:
+      message:
+        payload:
+          type: object
+          properties:
+            action:
+              type: string
+  /gate/telemetry:
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            status:
+              type: string

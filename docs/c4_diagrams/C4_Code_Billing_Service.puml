@@ -1,0 +1,27 @@
+@startuml Code_Diagram_Billing_Service
+class BillingManager {
+  - handler: *BillingHandler
+  - subManager: *SubscriptionManager
+  + ProcessPayment(amount float32, userID int)
+}
+
+class BillingHandler {
+  - db: *sql.DB
+  + HandleSubscription(userID int)
+}
+
+class SubscriptionManager {
+  + UpdateTariff(userID int, plan string)
+  + GenerateReport(userID int) *Report
+}
+
+class Report {
+  + UserID: int
+  + Usage: float32
+  + GeneratedAt: time.Time
+}
+
+BillingManager --> BillingHandler : manages
+BillingManager --> SubscriptionManager : uses
+SubscriptionManager --> Report : generates
+@enduml

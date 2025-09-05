@@ -1,0 +1,26 @@
+@startuml Code_Diagram_Lighting_Service
+class LightingController {
+  - handler: *LightingHandler
+  - scene: *SceneLogic
+  + AdjustBrightness(level int)
+}
+
+class LightingHandler {
+  - consumer: *kafka.Consumer
+  + HandleCommand(cmd *Command)
+}
+
+class SceneLogic {
+  + ActivateScene(sceneName string)
+  + PublishTelemetry(data map[string]interface{})
+}
+
+class Scene {
+  + Name: string
+  + Lights: []Light
+}
+
+LightingController --> LightingHandler : manages
+LightingController --> SceneLogic : uses
+SceneLogic --> Scene : activates
+@enduml

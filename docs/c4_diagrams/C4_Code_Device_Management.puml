@@ -1,0 +1,38 @@
+@startuml Code_Diagram_Device_Management
+class DeviceManager {
+  + RegisterDevice(device *Device)
+  + ConnectProtocol(protocol string)
+}
+
+interface ProtocolAdapter {
+  + Connect(deviceID int) error
+  + SendData(data map[string]interface{})
+}
+
+class MQTTAdapter implements ProtocolAdapter {
+  + Connect(deviceID int) error
+  + SendData(data map[string]interface{})
+}
+
+class ZigbeeAdapter implements ProtocolAdapter {
+  + Connect(deviceID int) error
+  + SendData(data map[string]interface{})
+}
+
+class DeviceMonitor {
+  - devices: []Device
+  + CheckStatus()
+  + PublishEvent(event *Event)
+}
+
+class Device {
+  + ID: int
+  + Type: string
+  + Status: string
+}
+
+DeviceManager --> ProtocolAdapter : uses
+DeviceMonitor --> Device : contains
+MQTTAdapter ..|> ProtocolAdapter : implements
+ZigbeeAdapter ..|> ProtocolAdapter : implements
+@enduml

@@ -1,0 +1,39 @@
+@startuml Code_Diagram_Auth_Service
+class AuthServer {
+  - port: int
+  + Start()
+}
+
+interface AuthManager {
+  + Login(username, password string) (*User, error)
+  + Register(user *User) error
+}
+
+class AuthHandler implements AuthManager {
+  - roleManager: *RoleManager
+  + Login(username, password string) (*User, error)
+  + Register(user *User) error
+  + GenerateJWT(userID int) string
+}
+
+class RoleManager {
+  - roles: []Role
+  + HasPermission(userID int, permission string) bool
+}
+
+class SessionStore {
+  - db: *sql.DB
+  + SaveSession(session *Session)
+  + GetSession(token string) *Session
+}
+
+class User {
+  - ID: int
+  - Username: string
+  - Roles: []Role
+}
+
+AuthHandler --> RoleManager : uses
+AuthHandler --> SessionStore : uses
+RoleManager --> User : contains
+@enduml

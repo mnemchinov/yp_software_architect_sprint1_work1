@@ -1,0 +1,75 @@
+@startuml ER_Diagram
+entity User {
+  * ID : int (PK)
+  FirstName : string
+  Email : string
+  Password : string (hash)
+  Role : string (user/admin)
+}
+
+entity Home {
+  * ID : int (PK)
+  Address : string
+  user_id : int (FK to User)
+}
+
+entity Device {
+  * ID : int (PK)
+  Type : string (thermostat, camera)
+  Status : string (online/offline)
+  Protocol : string (MQTT, Zigbee)
+  home_id : int (FK to Home)
+}
+
+entity Module {
+  * ID : int (PK)
+  Name : string (Lighting, Heating)
+  Description : string
+}
+
+entity Telemetry {
+  * ID : int (PK)
+  Value : string
+  DataType : string (number, text)
+  Timestamp : timestamp
+  device_id : int (FK to Device)
+}
+
+entity Command {
+  * ID : int (PK)
+  Cmd : string (on, off)
+  Params : map<string, string>
+  Timestamp : timestamp
+  user_id : int (FK to User)
+  device_id : int (FK to Device)
+}
+
+entity Subscription {
+  * ID : int (PK)
+  Plan : string (basic, premium)
+  StartDate : timestamp
+  EndDate : timestamp
+  Status : string (active/inactive)
+  user_id : int (FK to User)
+  module_id : int (FK to Module)
+}
+
+entity Notification {
+  * ID : int (PK)
+  Type : string (alert, update)
+  Message : string
+  Timestamp : timestamp
+  user_id : int (FK to User)
+}
+
+' Связи (Relationships)
+User ||--o{ Home : owns (1:N)
+Home ||--o{ Device : contains (1:N)
+Device ||--o{ Telemetry : generates (1:N)
+Device }o--o{ Module : belongs to (N:M)
+Device ||--o{ Command : receives (1:N)
+User ||--o{ Command : sends (1:N)
+User ||--o{ Subscription : has (1:N)
+Subscription }o--|| Module : includes (N:1)
+User ||--o{ Notification : receives (1:N)
+@enduml

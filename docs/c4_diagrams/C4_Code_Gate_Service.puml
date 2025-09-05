@@ -1,0 +1,26 @@
+@startuml Code_Diagram_Gate_Service
+class GateController {
+  - handler: *GateHandler
+  - access: *AccessLogic
+  + OpenGate()
+}
+
+class GateHandler {
+  - consumer: *kafka.Consumer
+  + HandleCommand(cmd *Command)
+}
+
+class AccessLogic {
+  + CheckKey(key string) bool
+  + PublishTelemetry(data map[string]interface{})
+}
+
+class Key {
+  + ID: int
+  + Permissions: []string
+}
+
+GateController --> GateHandler : manages
+GateController --> AccessLogic : uses
+AccessLogic --> Key : validates
+@enduml

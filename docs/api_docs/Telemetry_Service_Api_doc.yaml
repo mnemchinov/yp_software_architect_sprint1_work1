@@ -1,0 +1,23 @@
+asyncapi: 2.0.0
+info:
+  title: Telemetry Service Events
+  version: 1.0.0
+channels:
+  /telemetry/data:
+    subscribe:
+      message:
+        payload:
+          type: object
+          properties:
+            deviceID:
+              type: integer
+            metrics:
+              type: object
+  /telemetry/analytics:
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            results:
+              type: object

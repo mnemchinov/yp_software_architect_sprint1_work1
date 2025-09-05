@@ -1,0 +1,29 @@
+asyncapi: 2.0.0
+info:
+  title: Automation Service Events
+  version: 1.0.0
+channels:
+  /automation/trigger:
+    subscribe:
+      message:
+        payload:
+          type: object
+          properties:
+            condition:
+              type: string
+  /automation/action:
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            command:
+              type: string
+  /automation/notification:
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            message:
+              type: string

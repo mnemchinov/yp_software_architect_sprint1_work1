@@ -1,0 +1,21 @@
+asyncapi: 2.0.0
+info:
+  title: Thermostat Service Events
+  version: 1.0.0
+channels:
+  /thermostat/command:
+    subscribe:
+      message:
+        payload:
+          type: object
+          properties:
+            action:
+              type: string
+  /thermostat/telemetry:
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            temperature:
+              type: number

@@ -1,0 +1,16 @@
+@startuml C4_Component_API_Gateway
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container_Boundary(apiGateway, "API Gateway") {
+    Component(requestHandler, "Request Handler", "Go (Gin)", "Обработка входящих HTTP-запросов")
+    Component(authValidator, "Auth Validator", "Go", "Проверка JWT-токенов, rate limiting")
+    Component(routeDispatcher, "Route Dispatcher", "Go", "Маршрутизация запросов к микросервисам")
+    Component(cacheLayer, "Cache Layer", "Redis", "Кеширование ответов, CORS, SSL")
+}
+
+Rel(requestHandler, authValidator, "Проверка доступа")
+Rel(authValidator, cacheLayer, "Получение кешей")
+Rel(requestHandler, routeDispatcher, "Маршрутизация")
+Rel(routeDispatcher, _boundary, "Отправка к другим микросервисам (Auth, Command)", "HTTPS/API")
+
+@enduml

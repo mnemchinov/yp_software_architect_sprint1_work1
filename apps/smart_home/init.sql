@@ -1,5 +1,6 @@
 -- Create the database if it doesn't exist
-CREATE DATABASE smarthome;
+-- убрал CREATE DATABASE, так как база уже создана через переменные окружения
+-- CREATE DATABASE smarthome;
 
 -- Connect to the database
 \c smarthome;

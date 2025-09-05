@@ -1,0 +1,14 @@
+@startuml C4_Component_Surveillance_Service
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container_Boundary(surveillanceService, "Surveillance Service") {
+    Component(surveillanceHandler, "Surveillance Handler", "Go (Event Subscriber)", "Обработка команд камер")
+    Component(videoProcessor, "Video Processor", "Go", "Анализ видео и движений")
+    Component(eventPublisher, "Event Publisher", "Go (Kafka)", "Отправка событий безопасности")
+}
+
+Rel(surveillanceHandler, videoProcessor, "Обработка видео")
+Rel(videoProcessor, eventPublisher, "Публикация событий")
+Rel(surveillanceHandler, _boundary, "Получение команд от Command Service", "Events")
+
+@enduml
